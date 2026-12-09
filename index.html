@@ -9229,6 +9229,7 @@ function getIKSQuiz2() {
 }
 
 function getIKSQuiz() {
+  const corrections = { 66: 1, 73: 1, 100: 1 };
   const rawQuestions = `1	Indian Traditional Knowledge is also referred to as:	Indian Knowledge System 	Indigenous Knowledge System 	Independent Knowledge System 	Intellectual Knowledge System 
 2	The term “Indian” in IKS refers to:	The broader cultural-geographical region of the Indian subcontinent	Only post-1947 India	A political party	Only North India
 3	Knowledge in the Indian tradition emerges through:	Observation and experimentation	Blind faith	Guesswork	Superstition
@@ -9335,10 +9336,9 @@ function getIKSQuiz() {
     return {
       text: text.trim(),
       options: options.map((option) => option.trim()),
-      correct: 0
+      correct: corrections[Number(number)] ?? 0
     };
   });
-
   return {
     id: "iks-u1",
     subject: "IKS",

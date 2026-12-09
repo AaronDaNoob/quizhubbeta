@@ -72,7 +72,7 @@ function getIKSQuiz3() {
       { text: "The Vesara style flourished mainly in:", options: ["Deccan region", "South India", "North India", "Eastern India"], correct: 0 },
       { text: "The Kailasa Temple at Ellora was built by the:", options: ["Rashtrakutas", "Cholas", "Pallavas", "Guptas"], correct: 0 },
       { text: "The Konark Sun Temple represents which sub-school of Nagara architecture?", options: ["Kalinga (Odisha)", "Solanki", "Chandela", "Rashtrakutas"], correct: 0 },
-      { text: "The Virupaksha Temple at Pattadakal is associated with which architectural style?", options: ["Vesara", "Nagara", "Dravidian", "Indo-Islamic"], correct: 2 },
+      { text: "The Virupaksha Temple at Pattadakal is associated with which architectural style?", options: ["Vesara", "Nagara", "Dravidian", "Indo-Islamic"], correct: 0 },
       { text: "Folk art is primarily characterized by:", options: ["Collective community expression", "Individual authorship", "Textual codification", "Court patronage"], correct: 0 },
       { text: "Unlike classical traditions, folk art is mainly transmitted through:", options: ["Oral transmission", "Written manuscripts", "Institutional academies", "Digital archives"], correct: 0 },
       { text: "Warli painting is traditionally executed using:", options: ["White rice paste on mud background", "Oil paints on canvas", "Gold foil on wood", "Watercolor on silk"], correct: 0 },

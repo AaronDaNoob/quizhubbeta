@@ -8531,6 +8531,7 @@ let currentQuestion = 0;
 let userAnswers = {};
 let answerRevealed = {};
 let quizAttempts = {};
+const QUIZ_ATTEMPTS_STORAGE_KEY = 'quizAttempts';
 let currentTab = 'quiz';
 let activeFilters = { subjects: new Set(), units: new Set() };
 let randomizeQuestions = localStorage.getItem('randomizeQuestions') === 'true';
@@ -8540,6 +8541,24 @@ let currentQuizStartTime = null;
 let timerInterval = null;
 let quizTimers = {}; // map quizId -> start timestamp (ms)
 let currentQuizCompleted = false;
+
+function loadQuizAttempts() {
+  try {
+    const saved = localStorage.getItem(QUIZ_ATTEMPTS_STORAGE_KEY);
+    const parsed = saved ? JSON.parse(saved) : {};
+    quizAttempts = parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch (error) {
+    quizAttempts = {};
+  }
+}
+
+function persistQuizAttempts() {
+  try {
+    localStorage.setItem(QUIZ_ATTEMPTS_STORAGE_KEY, JSON.stringify(quizAttempts));
+  } catch (error) {
+    console.warn('Unable to save quiz attempts', error);
+  }
+}
 
 function formatTime(seconds) {
   const hrs = Math.floor(seconds / 3600);
@@ -9349,6 +9368,7 @@ function getIKSQuiz() {
 }
 
 function init() {
+  loadQuizAttempts();
   loadSavedTheme();
   loadSidebarState();
   allQuizzes = [...getChemistryQuizzes(), ...getUHVQuizzes(), ...getBiologyQuizzes(), ...getEMEQuizzes(), ...getMathQuizzes(), ...getKannadaQuizzes(), getKannadaQuiz2()];
@@ -9645,6 +9665,7 @@ function saveQuizAttempt() {
     timeTaken
   });
   currentQuizCompleted = true;
+  persistQuizAttempts();
 }
 
 function showCompletion() {

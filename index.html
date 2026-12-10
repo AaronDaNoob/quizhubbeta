@@ -1643,6 +1643,9 @@
         
         <div class="filter-title">Filter by Unit</div>
         <div class="filter-tags" id="unitFilters"></div>
+
+        <div class="filter-title">Filter by Year</div>
+        <div class="filter-tags" id="yearFilters"></div>
         
         <div style="margin-top:24px;">
           <label for="randomizeToggle" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
@@ -1851,7 +1854,9 @@ function getSubjectColor(subject) {
     'SCR': '#9B2FD9',              // Purple
     'IKS': '#FF8C00',               // Orange
     'COI': '#FF8C00',               // Bright Orange
-    'Kannada': '#FF69B4'             // Pink
+    'Kannada': '#FF69B4',             // Pink
+    'CVTT': '#00BCD4',                 // Cyan
+    'ECA-2': '#2EAD62'                 // Green
   };
   return colors[subject] || '#999';
 }
@@ -8535,7 +8540,18 @@ let answerRevealed = {};
 let quizAttempts = {};
 const QUIZ_ATTEMPTS_STORAGE_KEY = 'quizAttempts';
 let currentTab = 'quiz';
-let activeFilters = { subjects: new Set(), units: new Set() };
+let activeFilters = { subjects: new Set(), units: new Set(), years: new Set() };
+
+function getAcademicYear(quiz) {
+  return ['IKS', 'CVTT', 'ECA-2', 'Kannada'].includes(quiz.subject) ? 2 : 1;
+}
+
+function applyAcademicYears() {
+  allQuizzes.forEach((quiz) => {
+    quiz.academicYear = getAcademicYear(quiz);
+    quiz.tags = Array.isArray(quiz.tags) ? [...new Set([...quiz.tags, `year-${quiz.academicYear}`])] : [`year-${quiz.academicYear}`];
+  });
+}
 let randomizeQuestions = localStorage.getItem('randomizeQuestions') === 'true';
 let randomizeOptions = localStorage.getItem('randomizeOptions') === 'true';
 let quizStartTime = null;
@@ -9377,6 +9393,7 @@ function init() {
   // include unit 2, unit 4 and unit 5 math quizzes as well
   allQuizzes = allQuizzes.concat(getMathUnit2()).concat(getMathUnit3()).concat(getMathUnit4()).concat(getMathUnit5());
   allQuizzes = allQuizzes.concat(getESSQuizzes()).concat(getESSUnit2Quizzes()).concat(getESSUnit3Quizzes()).concat(getCVTTQuizzes());
+  applyAcademicYears();
   try {
     const el = document.getElementById('randomizeToggle');
     if (el) el.checked = randomizeQuestions;
@@ -9403,9 +9420,11 @@ function init() {
 }
 
 function renderFilters() {
+  applyAcademicYears();
   // Build subject list from all quizzes
   const subjects = [...new Set(allQuizzes.map(q => q.subject))];
   const units = [...new Set(allQuizzes.flatMap(q => Array.isArray(q.unit) ? q.unit : [q.unit]))].sort((a, b) => a - b);
+  const years = [...new Set(allQuizzes.map(q => q.academicYear))].sort();
   
   document.getElementById('subjectFilters').innerHTML = subjects.map(s => 
     `<button class="filter-tag" onclick="toggleFilter('subject', '${s}')" data-subject="${s}">${s}</button>`
@@ -9414,6 +9433,9 @@ function renderFilters() {
   document.getElementById('unitFilters').innerHTML = units.map(u => 
     `<button class="filter-tag" onclick="toggleFilter('unit', ${u})" data-unit="${u}">Unit ${u}</button>`
   ).join('');
+  document.getElementById('yearFilters').innerHTML = years.map(y =>
+    `<button class="filter-tag" onclick="toggleFilter('year', ${y})" data-year="${y}">${y}${y === 1 ? 'st' : 'nd'} Year</button>`
+  ).join('');
   
   updateFilterUI();
 }
@@ -9421,9 +9443,12 @@ function renderFilters() {
 function toggleFilter(type, value) {
   if (type === 'subject') {
     activeFilters.subjects.has(value) ? activeFilters.subjects.delete(value) : activeFilters.subjects.add(value);
-  } else {
+  } else if (type === 'unit') {
     value = parseInt(value);
     activeFilters.units.has(value) ? activeFilters.units.delete(value) : activeFilters.units.add(value);
+  } else {
+    value = parseInt(value);
+    activeFilters.years.has(value) ? activeFilters.years.delete(value) : activeFilters.years.add(value);
   }
   updateFilterUI();
   renderQuizzes();
@@ -9444,20 +9469,21 @@ function updateFilterUI() {
   
   document.querySelectorAll('.filter-tag[data-unit]').forEach(btn => {
     const unitVal = parseInt(btn.dataset.unit);
-    if (activeFilters.units.has(unitVal)) {
-      btn.classList.add('active');
-    } else {
-      btn.classList.remove('active');
-    }
+    btn.classList.toggle('active', activeFilters.units.has(unitVal));
+  });
+  document.querySelectorAll('.filter-tag[data-year]').forEach(btn => {
+    const yearVal = parseInt(btn.dataset.year);
+    btn.classList.toggle('active', activeFilters.years.has(yearVal));
   });
   
-  const hasFilters = activeFilters.subjects.size > 0 || activeFilters.units.size > 0;
+  const hasFilters = activeFilters.subjects.size > 0 || activeFilters.units.size > 0 || activeFilters.years.size > 0;
   document.getElementById('clearBtn').style.display = hasFilters ? 'block' : 'none';
 }
 
 function clearFilters() {
   activeFilters.subjects.clear();
   activeFilters.units.clear();
+  activeFilters.years.clear();
   updateFilterUI();
   renderQuizzes();
 }
@@ -9469,9 +9495,10 @@ function renderQuizzes() {
   let filtered = allQuizzes;
   if (activeFilters.subjects.size > 0 || activeFilters.units.size > 0) {
     filtered = allQuizzes.filter(q => {
-      const sMatch = activeFilters.subjects.size === 0 || activeFilters.subjects.has(q.subject);
-      const uMatch = activeFilters.units.size === 0 || (Array.isArray(q.unit) ? q.unit.some(u => activeFilters.units.has(u)) : activeFilters.units.has(q.unit));
-      return sMatch && uMatch;
+  const sMatch = activeFilters.subjects.size === 0 || activeFilters.subjects.has(q.subject);
+       const uMatch = activeFilters.units.size === 0 || (Array.isArray(q.unit) ? q.unit.some(u => activeFilters.units.has(u)) : activeFilters.units.has(q.unit));
+       const yMatch = activeFilters.years.size === 0 || activeFilters.years.has(q.academicYear);
+       return sMatch && uMatch && yMatch;
     });
   }
 
@@ -9664,6 +9691,11 @@ function saveQuizAttempt() {
   quizAttempts[currentQuiz.id].push({
     timestamp: new Date(), correct, total: currentQuiz.questions.length,
     score: Math.round((correct / currentQuiz.questions.length) * 100), answers: answersArr,
+    questions: currentQuiz.questions.map((question) => ({
+      text: question.text,
+      options: question.options.slice(),
+      correct: question.correct
+    })),
     timeTaken
   });
   currentQuizCompleted = true;
@@ -9710,6 +9742,9 @@ function showReview(quizId, attemptIndex) {
   const idx = typeof attemptIndex !== 'undefined' ? Number(attemptIndex) : attempts.length - 1;
   const att = attempts[idx];
   const quizObj = allQuizzes.find(q => q.id === selectedId) || { name: selectedId, questions: [] };
+  const reviewQuestions = Array.isArray(att.questions) && att.questions.length === att.total
+    ? att.questions
+    : quizObj.questions;
 
   // build bubble tags if there are multiple quizzes/attempts
   const quizSelector = keys.length > 1 ?
@@ -9744,7 +9779,7 @@ function showReview(quizId, attemptIndex) {
         </div>
       </div>
       <div class="review-items">
-        ${quizObj.questions.map((q, i) => {
+        ${reviewQuestions.map((q, i) => {
           // Support both array-form and object-form answers for backwards compatibility
           const rawAnswers = att.answers;
           let ua = -1;

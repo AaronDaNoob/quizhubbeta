@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -1702,6 +1702,7 @@
   </a>
 
   <script src="iks-unit3.js"></script>
+  <script src="cvtt.js"></script>
   <script>
  let sidebarCollapsed = false; // track collapsed state (sidebar overlays content)
 
@@ -9374,7 +9375,7 @@ function init() {
   allQuizzes = [...getChemistryQuizzes(), ...getUHVQuizzes(), ...getBiologyQuizzes(), ...getEMEQuizzes(), ...getMathQuizzes(), ...getKannadaQuizzes(), getKannadaQuiz2()];
   // include unit 2, unit 4 and unit 5 math quizzes as well
   allQuizzes = allQuizzes.concat(getMathUnit2()).concat(getMathUnit3()).concat(getMathUnit4()).concat(getMathUnit5());
-  allQuizzes =allQuizzes.concat(getESSQuizzes()).concat(getESSUnit2Quizzes()).concat(getESSUnit3Quizzes());
+  allQuizzes = allQuizzes.concat(getESSQuizzes()).concat(getESSUnit2Quizzes()).concat(getESSUnit3Quizzes()).concat(getCVTTQuizzes());
   try {
     const el = document.getElementById('randomizeToggle');
     if (el) el.checked = randomizeQuestions;
@@ -9869,6 +9870,15 @@ document.addEventListener('keydown', (e) => {
 });
 
 init();
+// Register CVTT quizzes after init completes
+const cvtt_quizzes = getCVTTQuizzes();
+cvtt_quizzes.forEach((quiz) => {
+  if (!allQuizzes.find((existing) => existing.id === quiz.id)) {
+    allQuizzes.push(quiz);
+  }
+});
+renderFilters();
+renderQuizzes();
 // Register SCR quiz after init completes
 const scr_quiz = getSCRQuiz();
 if (!allQuizzes.find(q => q.id === scr_quiz.id)) {

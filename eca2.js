@@ -11,6 +11,7 @@ async function loadECAQuizzes() {
     category: 'Electric Circuit Analysis',
     cycle: 'engineering',
     difficulty: 'medium',
+    note: 'The answers have not been crosschecked/verified!',
     tags: ['eca-2', 'electric-circuit-analysis', `unit-${unit.unit}`],
     questions: unit.questions.map((question) => ({
       id: `eca2-${question.id}`,
@@ -30,6 +31,7 @@ async function loadECAQuizzes() {
     category: 'Electric Circuit Analysis',
     cycle: 'engineering',
     difficulty: 'medium',
+    note: 'The answers have not been crosschecked/verified!',
     tags: ['eca-2', 'electric-circuit-analysis', 'combined'],
     questions: quizzes.flatMap((quiz) => quiz.questions)
   });

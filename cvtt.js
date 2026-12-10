@@ -112,6 +112,7 @@ function getCVTTQuizzes() {
     category: "25MAT203",
     cycle: "mathematics",
     difficulty: "medium",
+    note: "The answers have not been crosschecked/verified!",
     tags: ["cvtt", "25mat203", "complex-variables", "transform-techniques", `unit-${unit}`],
     questions: source.filter(item => item.unit === unit).map(item => ({
       id: `cvtt-u${unit}-q${item.q}`,
@@ -130,6 +131,7 @@ function getCVTTQuizzes() {
     category: "25MAT203",
     cycle: "mathematics",
     difficulty: "medium",
+    note: "The answers have not been crosschecked/verified!",
     tags: ["cvtt", "25mat203", "complex-variables", "transform-techniques", "combined"],
     questions: source.map(item => ({
       id: `cvtt-u${item.unit}-q${item.q}`,

@@ -9802,12 +9802,10 @@ function showReview(quizId, attemptIndex) {
           }
           const storedQuestion = Array.isArray(att.questions) ? att.questions[i] : null;
           const selectedOption = storedQuestion?.selectedOption ?? (ua >= 0 ? q.options[ua] : null);
-          const correctOption = storedQuestion?.correctOption ?? q.options[q.correct];
           const selectedIndex = selectedOption === null ? -1 : q.options.indexOf(selectedOption);
-          const correctIndex = q.options.indexOf(correctOption);
-          const isIncorrect = selectedOption !== null && selectedOption !== correctOption;
+          const correctIndex = storedQuestion ? Number(storedQuestion.correct) : Number(q.correct);
+          const isIncorrect = selectedIndex !== -1 && selectedIndex !== correctIndex;
           ua = selectedIndex;
-          q.correct = correctIndex;
           return `<div class="review-item ${isIncorrect ? 'incorrect' : 'correct'}">
             <div class="review-q-text">Q${i+1}: ${q.text}</div>
             <div class="review-options">

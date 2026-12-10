@@ -9829,8 +9829,11 @@ function showReview(quizId, attemptIndex) {
 }
 
 function showPerformance() {
-  // Show performance across all quizzes
-  const subjects = [...new Set(allQuizzes.map(q => q.subject))];
+  // Show performance for the selected academic year when one is active
+  const visibleQuizzes = activeFilters.years.size === 0
+    ? allQuizzes
+    : allQuizzes.filter(q => activeFilters.years.has(q.academicYear));
+  const subjects = [...new Set(visibleQuizzes.map(q => q.subject))];
   if (Object.keys(quizAttempts).length === 0) {
     document.getElementById('contentArea').innerHTML = '<div class="no-attempts">No quiz attempts yet.</div>';
     updateHeader();
@@ -9842,7 +9845,7 @@ function showPerformance() {
       <div class="performance-header"><h2>Performance Dashboard</h2><p>Your performance across all subjects</p></div>
       <div class="performance-grid">
         ${subjects.map(subj => {
-          const sQuizzes = allQuizzes.filter(q => q.subject === subj);
+            const sQuizzes = visibleQuizzes.filter(q => q.subject === subj);
           let tAtt = 0, tCorr = 0, tQ = 0, totalTime = 0;
           sQuizzes.forEach(qz => {
             if (quizAttempts[qz.id]?.length) {

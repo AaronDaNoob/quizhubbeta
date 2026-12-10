@@ -9804,18 +9804,19 @@ function showReview(quizId, attemptIndex) {
             ua = Number(rawAnswers);
           }
           const storedQuestion = Array.isArray(att.questions) ? att.questions[i] : null;
-          const selectedOption = storedQuestion?.selectedOption ?? (ua >= 0 ? q.options[ua] : null);
-          const selectedIndex = selectedOption === null ? -1 : q.options.indexOf(selectedOption);
+          const optionsList = storedQuestion?.options || q.options;
+          const selectedOption = storedQuestion?.selectedOption ?? (ua >= 0 ? optionsList[ua] : null);
+          const selectedIndex = selectedOption === null ? -1 : optionsList.indexOf(selectedOption);
           const correctIndex = storedQuestion ? Number(storedQuestion.correct) : Number(q.correct);
           const isIncorrect = selectedIndex !== -1 && selectedIndex !== correctIndex;
           ua = selectedIndex;
           return `<div class="review-item ${isIncorrect ? 'incorrect' : 'correct'}">
-            <div class="review-q-text">Q${i+1}: ${q.text}</div>
+            <div class="review-q-text">Q${i+1}: ${storedQuestion?.text || q.text}</div>
             <div class="review-options">
-              ${q.options.map((opt, j) => {
+              ${optionsList.map((opt, j) => {
                 let cls = '';
-                 if (j === correctIndex) cls = 'correct';
-                 else if (j === ua && isIncorrect) cls = 'incorrect';
+                if (j === correctIndex) cls = 'correct';
+                else if (j === ua && isIncorrect) cls = 'incorrect';
                 return `<div class="review-option ${cls}">${opt}</div>`;
               }).join('')}
             </div>

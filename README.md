@@ -5,45 +5,34 @@ Quiz Hub is a lightweight browser-based quiz platform for practice, revision, an
 ## Features
 
 - Responsive layout for desktop, tablet, and mobile screens
-- Light and dark themes with the selected theme saved locally
+- Light and dark themes with saved preference
 - Collapsible sidebar navigation
-- Subject and unit filters
-- Quiz cards with subject, unit, and question-count information
+- Subject, year, and unit filters
+- Single-selection year and subject filtering
+- Color-coded subject tags
+- Quiz cards with category, year, unit, and question-count information
 - Optional question-order randomization
-- Optional answer-option randomization with correct-answer tracking preserved
+- Optional answer-option randomization with answer tracking preserved
 - Progress percentage and question position indicator
 - Per-quiz elapsed timer
-- Keyboard navigation with Left, Right, Up, Down, and Enter keys
+- Keyboard navigation with arrow keys and Enter
 - Previous and next question controls
-- Answer selection with selected, correct, and incorrect visual states
-- Reveal Answer control
-- Optional question explanations
+- Selected, correct, and incorrect answer states
+- Reveal-answer control
 - Completion screen with score, correct-answer count, and time taken
 - Performance dashboard grouped by subject
-- Review mode for completed attempts
-- Review navigation across quizzes and previous attempts
-- Detailed answer review with correct and incorrect options highlighted
+- Review mode for completed attempts and previous sessions
+- Review snapshots that remain accurate after shuffling options
+- Detailed answer review with selected and correct options highlighted
 - Local persistence for theme, sidebar state, shuffle preferences, and quiz attempts
 - Safe recovery when browser storage is unavailable or contains invalid data
 - Mobile swipe gesture for closing the sidebar
-- Discord contact link for reporting mistakes and requesting quizzes
+- Discord contact link for feedback and issue reports
 - Static hosting support for Vercel, Netlify, GitHub Pages, and similar platforms
-
-## Quiz content
-
-The app contains the IKS question banks for all three units:
-
-- Unit I: 100 questions
-- Unit II: 100 questions
-- Unit III: 90 questions
-
-Each question includes four options and a numeric answer key. Unit III is maintained in `iks-unit3.js`; Units I and II are embedded in `index.html`.
-
-The app also supports quiz metadata such as subjects, units, categories, difficulty, descriptions, versions, IDs, and tags. Current tags cover areas including chemistry, biology, mathematics, environmental studies, human values, engineering, Kannada, social and cultural studies, literature, languages, ethics, architecture, folk art, and performing arts.
 
 ## Run locally
 
-Use a local web server so the linked quiz data and assets load correctly:
+Use a local web server so scripts and assets load correctly:
 
 ```bash
 python -m http.server 8000
@@ -54,14 +43,12 @@ Open [http://localhost:8000](http://localhost:8000) in your browser.
 ## Project structure
 
 ```text
-index.html        Main application, interface, and quiz logic
-iks-unit3.js     Unit III question bank and metadata
-discord-logo.svg  Discord invite icon
-README.md         Project documentation
+index.html              Main application, interface, and quiz logic
+cvtt.js                 Additional quiz data loader
+eca2.js                 Additional quiz data loader
+iks-unit3.js            Additional quiz data
+ discord-logo.svg       Discord invite icon
+README.md               Project documentation
 ```
 
-There are no unnecessary runtime dependencies. The repository contains only the files required by the application and its documentation.
-
-## Editing questions
-
-Questions use plain JavaScript objects with text, four options, a zero-based `correct` answer index, and optional metadata. After editing question data, validate the JavaScript syntax and verify the question count before deployment.
+The application has no runtime dependency installation or build step. It can be edited and deployed as a static site.

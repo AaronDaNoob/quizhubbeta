@@ -9460,6 +9460,7 @@ function toggleFilter(type, value) {
   }
   updateFilterUI();
   renderQuizzes();
+  if (currentTab === 'performance') showPerformance();
 }
 
 function updateFilterUI() {

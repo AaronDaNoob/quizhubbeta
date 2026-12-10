@@ -9533,6 +9533,7 @@ function renderQuizzes() {
 
 function selectQuiz(id) {
   const base = allQuizzes.find(q => q.id === id);
+  if (!base) return;
   currentQuiz = makeQuizInstance(base);
   currentQuestion = 0;
   userAnswers = {};
@@ -9549,10 +9550,11 @@ function selectQuiz(id) {
   updateHeader();
 }
 
-function switchTab(tab) {
+function switchTab(tab, sourceButton) {
   currentTab = tab;
   document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-  try { if (event && event.target) event.target.classList.add('active'); } catch(e) {}
+  const button = sourceButton || document.querySelector(`.tab-btn[onclick*="'${tab}'"]`);
+  if (button) button.classList.add('active');
 
   // If leaving the quiz tab, stop and reset timer display
   if (tab !== 'quiz') {
@@ -9726,7 +9728,7 @@ function showCompletion() {
       <div class="score-text">You got ${correct} out of ${total} questions correct</div>
       <div class="score-text" style="font-size:14px;margin-top:8px;">Time taken: ${formatTime(timeTaken)}</div>
       <div class="action-buttons">
-        <button class="btn btn-primary" onclick="document.querySelectorAll('.tab-btn')[2].click()">Review Answers</button>
+        <button class="btn btn-primary" onclick="switchTab('review')">Review Answers</button>
         <button class="btn btn-secondary" onclick="backToQuizzes()">Back to Quizzes</button>
       </div>
     </div>

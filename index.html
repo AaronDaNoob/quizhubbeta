@@ -1703,6 +1703,7 @@
 
   <script src="iks-unit3.js"></script>
   <script src="cvtt.js"></script>
+  <script src="eca2.js"></script>
   <script>
  let sidebarCollapsed = false; // track collapsed state (sidebar overlays content)
 
@@ -9870,6 +9871,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 init();
+registerECAQuizzes();
 // Register CVTT quizzes after init completes
 const cvtt_quizzes = getCVTTQuizzes();
 cvtt_quizzes.forEach((quiz) => {

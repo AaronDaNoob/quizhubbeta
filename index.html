@@ -1638,14 +1638,14 @@
       </div>
       
       <div class="filter-section" id="filterSection">
+        <div class="filter-title">Filter by Year</div>
+        <div class="filter-tags" id="yearFilters"></div>
+
         <div class="filter-title">Filter by Subject</div>
         <div class="filter-tags" id="subjectFilters"></div>
         
         <div class="filter-title">Filter by Unit</div>
         <div class="filter-tags" id="unitFilters"></div>
-
-        <div class="filter-title">Filter by Year</div>
-        <div class="filter-tags" id="yearFilters"></div>
         
         <div style="margin-top:24px;">
           <label for="randomizeToggle" style="display:flex;align-items:center;gap:12px;cursor:pointer;">
@@ -9421,9 +9421,12 @@ function init() {
 
 function renderFilters() {
   applyAcademicYears();
-  // Build subject list from all quizzes
-  const subjects = [...new Set(allQuizzes.map(q => q.subject))];
-  const units = [...new Set(allQuizzes.flatMap(q => Array.isArray(q.unit) ? q.unit : [q.unit]))].sort((a, b) => a - b);
+  // Build subject list from the selected academic year
+  const visibleQuizzes = activeFilters.years.size === 0
+    ? allQuizzes
+    : allQuizzes.filter(q => activeFilters.years.has(q.academicYear));
+  const subjects = [...new Set(visibleQuizzes.map(q => q.subject))];
+  const units = [...new Set(visibleQuizzes.flatMap(q => Array.isArray(q.unit) ? q.unit : [q.unit]))].sort((a, b) => a - b);
   const years = [...new Set(allQuizzes.map(q => q.academicYear))].sort();
   
   document.getElementById('subjectFilters').innerHTML = subjects.map(s => 
@@ -9442,13 +9445,18 @@ function renderFilters() {
 
 function toggleFilter(type, value) {
   if (type === 'subject') {
-    activeFilters.subjects.has(value) ? activeFilters.subjects.delete(value) : activeFilters.subjects.add(value);
+    activeFilters.subjects.clear();
+    if (!activeFilters.subjects.has(value)) activeFilters.subjects.add(value);
   } else if (type === 'unit') {
     value = parseInt(value);
     activeFilters.units.has(value) ? activeFilters.units.delete(value) : activeFilters.units.add(value);
   } else {
     value = parseInt(value);
-    activeFilters.years.has(value) ? activeFilters.years.delete(value) : activeFilters.years.add(value);
+    activeFilters.years.clear();
+    if (!activeFilters.years.has(value)) activeFilters.years.add(value);
+    activeFilters.subjects.clear();
+    activeFilters.units.clear();
+    renderFilters();
   }
   updateFilterUI();
   renderQuizzes();

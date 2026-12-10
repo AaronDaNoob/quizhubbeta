@@ -808,33 +808,22 @@
       color: white;
     }
     @media (max-width: 768px) {
+      /* Give the header a bit more vertical room on mobile so
+         the progress bar and timer aren't clipped */
       .header-section.active {
-        max-height: 110px;
-        padding: 10px 14px;
+        max-height: 90px;
+        padding: 12px 16px;
       }
       .header-top {
-        margin-bottom: 6px;
-      }
-      .header-title {
-        font-size: 14px;
-      }
-      .header-percent {
-        font-size: 12px;
-        padding: 2px 8px;
-      }
-      .progress-bar {
-        height: 6px;
-        margin-bottom: 6px !important;
-      }
-      .progress-info {
-        font-size: 11px;
-      }
-      #timerDisplay {
-        font-size: 12px !important;
-        margin-bottom: 2px !important;
+        flex-wrap: wrap;
+        gap: 8px;
       }
       #shortcutTip {
         display: none !important;
+      }
+      /* Add a small bottom margin to the progress bar for breathing room */
+      .progress-bar {
+        margin-bottom: 8px !important;
       }
     }
     

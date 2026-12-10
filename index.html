@@ -9755,7 +9755,7 @@ function showReview(quizId, attemptIndex) {
   const idx = typeof attemptIndex !== 'undefined' ? Number(attemptIndex) : attempts.length - 1;
   const att = attempts[idx];
   const quizObj = allQuizzes.find(q => q.id === selectedId) || { name: selectedId, questions: [] };
-  const reviewQuestions = Array.isArray(att.questions) && att.questions.length === att.total
+  const reviewQuestions = Array.isArray(att.questions) && att.questions.length > 0
     ? att.questions
     : quizObj.questions;
 

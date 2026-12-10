@@ -651,7 +651,7 @@
             "C": "voltage source",
             "D": "current source 0"
           },
-          "answer": "B",
+          "answer": "D",
           "btl": "L2"
         },
         {
@@ -2904,7 +2904,7 @@
             "C": "h11 = h22",
             "D": "h11 h22 – h12 h22 = 1"
           },
-          "answer": "D",
+          "answer": "B",
           "btl": "L2",
           "needs_review": true,
           "note": "PDF key D is kept, but option D as printed ('h11 h22 – h12 h22 = 1') contains a typo (probably h12 h21) and is the symmetry condition. The standard condition for reciprocal/passive bilateral networks is h12 = −h21 (option B), which is probably what was intended. Confirm with your source."

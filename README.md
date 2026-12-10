@@ -29,17 +29,6 @@ Quiz Hub is a lightweight browser-based quiz platform for practice, revision, an
 - Discord contact link for reporting mistakes and requesting quizzes
 - Static hosting support for Vercel, Netlify, GitHub Pages, and similar platforms
 
-## Quiz content
-
-The app contains the IKS question banks for all three units:
-
-- Unit I: 100 questions
-- Unit II: 100 questions
-- Unit III: 90 questions
-
-Each question includes four options and a numeric answer key. Unit III is maintained in `iks-unit3.js`; Units I and II are embedded in `index.html`.
-
-The app also supports quiz metadata such as subjects, units, categories, difficulty, descriptions, versions, IDs, and tags. Current tags cover areas including chemistry, biology, mathematics, environmental studies, human values, engineering, Kannada, social and cultural studies, literature, languages, ethics, architecture, folk art, and performing arts.
 
 ## Run locally
 

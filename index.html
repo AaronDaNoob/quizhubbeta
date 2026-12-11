@@ -1607,7 +1607,8 @@
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
-        <span id="visitCounterText">Visits: 14.4k</span>
+        <span id="visitCounterText">VISITS 14.4K</span>
+        <span id="onlineCounterText" style="margin-left: 6px; opacity: 0.85;">ONLINE —</span>
       </span>
     </div>
     <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle dark/light mode">
@@ -9390,6 +9391,7 @@ const RETRO_SUPABASE_KEY = 'sb_publishable_YP6a0URy0mEM5Mo9GPEC8g_D0lA3LF-';
 
 async function initVisitorTracking() {
   const counterEl = document.getElementById('visitCounterText');
+  const onlineEl = document.getElementById('onlineCounterText');
   if (!counterEl) return;
   const storageKey = 'quizhub-visitor-id';
   let visitorId = localStorage.getItem(storageKey);
@@ -9428,16 +9430,24 @@ async function initVisitorTracking() {
         });
         if (event.ok) localStorage.setItem('quizhub-visit-recorded', '1');
       }
-      const total = await readCount('', 'visit_events');
+      const cutoff = new Date(Date.now() - 5 * 60_000).toISOString();
+      const [total, live] = await Promise.all([
+        readCount('', 'visit_events'),
+        readCount(`&last_seen=gte.${encodeURIComponent(cutoff)}`, 'site_visits'),
+      ]);
       if (total !== null && Number.isFinite(total)) {
-        counterEl.textContent = `Visits: ${total.toLocaleString()}`;
+        const combinedVisits = 14400 + total;
+        counterEl.textContent = `VISITS ${combinedVisits.toLocaleString()}`;
+      }
+      if (live !== null && Number.isFinite(live) && onlineEl) {
+        onlineEl.textContent = `ONLINE ${live.toLocaleString()}`;
       }
     } catch (e) {
       // fallback
     }
   };
   touch();
-  setInterval(touch, 30_000);
+  setInterval(touch, 15_000);
 }
 
 function init() {

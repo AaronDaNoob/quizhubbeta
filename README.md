@@ -9,6 +9,7 @@ Quiz Hub is a lightweight, responsive browser-based quiz platform for practice, 
 - Academic year filter (1st Year / 2nd Year) and dynamic single-select subject and unit filters
 - Color-coded subject badges (including Cyan for CVTT and Green for ECA-2)
 - Quiz cards displaying category, year, unit, and question-count details
+- Recently added quizzes prioritized at the top of the available quizzes list
 - Optional question randomization and option shuffling with accurate answer tracking preserved
 - Progress indicator, elapsed timer, and keyboard navigation (arrow keys and Enter)
 - Answer selection with immediate visual states and Reveal Answer control

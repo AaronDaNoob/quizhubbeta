@@ -1472,30 +1472,40 @@
     
     .performance-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
     }
     
     .performance-card {
-      padding: 20px;
-      border-radius: 8px;
+      padding: 24px;
+      border-radius: 12px;
       border: 1px solid;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: var(--surface);
+    }
+    .performance-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
     }
     
     body.light-mode .performance-card {
       background: white;
-      border-color: #e0e0e0;
+      border-color: #e2e8f0;
     }
     
     body.dark-mode .performance-card {
-      background: #3a3a3a;
-      border-color: #555;
+      background: #2a2a2a;
+      border-color: #444;
     }
     
     .performance-card-title {
-      font-size: 14px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 800;
       margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
     
     .performance-card-stat {
@@ -1513,12 +1523,59 @@
     .performance-card-value {
       font-weight: 700;
     }
+
+    .performance-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(128,128,128,0.2);
+      margin: 16px 0 8px 0;
+      overflow: hidden;
+    }
+    .performance-progress-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 0.6s ease;
+    }
+    
+    .performance-stats-banner {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .p-stat {
+      padding: 18px 22px;
+      border-radius: 12px;
+      border: 1px solid;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    body.light-mode .p-stat {
+      background: white;
+      border-color: #e2e8f0;
+    }
+    body.dark-mode .p-stat {
+      background: #2a2a2a;
+      border-color: #444;
+    }
+    .p-stat span {
+      font-size: 11px;
+      font-weight: 700;
+      opacity: 0.65;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .p-stat b {
+      font-size: 22px;
+      font-weight: 800;
+    }
     
     .performance-score {
-      font-size: 32px;
+      font-size: 24px;
       font-weight: 900;
-      text-align: center;
-      margin-top: 12px;
     }
     
     .no-attempts {
@@ -9944,13 +10001,56 @@ function showPerformance() {
     updateHeader();
     return;
   }
+
+  // Sort subjects by most recently attempted first
+  const subjectLastAttempt = {};
+  subjects.forEach(subj => {
+    const sQuizzes = visibleQuizzes.filter(q => q.subject === subj);
+    let latest = 0;
+    sQuizzes.forEach(qz => {
+      const atts = quizAttempts[qz.id];
+      if (atts && atts.length > 0) {
+        const lastTs = new Date(atts.slice(-1)[0].timestamp || 0).getTime();
+        if (lastTs > latest) latest = lastTs;
+      }
+    });
+    subjectLastAttempt[subj] = latest;
+  });
+  const sortedSubjects = [...subjects].sort((a, b) => subjectLastAttempt[b] - subjectLastAttempt[a]);
+
+  let grandAttempted = 0, grandCorrect = 0, grandTotalQ = 0, grandTime = 0;
+  visibleQuizzes.forEach(qz => {
+    if (quizAttempts[qz.id]?.length) {
+      const last = quizAttempts[qz.id].slice(-1)[0];
+      grandAttempted++; grandCorrect += last.correct; grandTotalQ += last.total;
+      grandTime += (last.timeTaken || 0);
+    }
+  });
+  const grandAvg = grandTotalQ > 0 ? Math.round((grandCorrect / grandTotalQ) * 100) : 0;
   
   document.getElementById('contentArea').innerHTML = `
     <div class="performance-section">
-      <div class="performance-header"><h2>Performance Dashboard</h2><p>Your performance across all subjects</p></div>
+      <div class="performance-header">
+        <h2>Performance Dashboard</h2>
+        <p>Your learning progress, accuracy, and study statistics</p>
+      </div>
+      <div class="performance-stats-banner">
+        <div class="p-stat">
+          <span>Quizzes Completed</span>
+          <b>${grandAttempted} / ${visibleQuizzes.length}</b>
+        </div>
+        <div class="p-stat">
+          <span>Overall Accuracy</span>
+          <b class="${getScoreColorClass(grandAvg)}">${grandAvg}%</b>
+        </div>
+        <div class="p-stat">
+          <span>Total Practice Time</span>
+          <b>${formatTime(grandTime)}</b>
+        </div>
+      </div>
       <div class="performance-grid">
-        ${subjects.map(subj => {
-            const sQuizzes = visibleQuizzes.filter(q => q.subject === subj);
+        ${sortedSubjects.map(subj => {
+          const sQuizzes = visibleQuizzes.filter(q => q.subject === subj);
           let tAtt = 0, tCorr = 0, tQ = 0, totalTime = 0;
           sQuizzes.forEach(qz => {
             if (quizAttempts[qz.id]?.length) {
@@ -9960,12 +10060,19 @@ function showPerformance() {
             }
           });
           const avg = tAtt > 0 ? Math.round((tCorr / tQ) * 100) : 0;
-          return `<div class="performance-card">
-            <div class="performance-card-title">${subj}</div>
-            <div class="performance-card-stat"><span class="performance-card-label">Quizzes Attempted</span><span class="performance-card-value">${tAtt}/${sQuizzes.length}</span></div>
-            <div class="performance-card-stat"><span class="performance-card-label">Total Correct</span><span class="performance-card-value">${tCorr}/${tQ}</span></div>
-            <div class="performance-card-stat"><span class="performance-card-label">Total Time</span><span class="performance-card-value">${formatTime(totalTime)}</span></div>
-            <div class="performance-score ${getScoreColorClass(avg)}">${avg}%</div>
+          const color = getSubjectColor(subj);
+          return `<div class="performance-card" style="border-left: 4px solid ${color};">
+            <div class="performance-card-title">
+              <span>${subj}</span>
+              <span class="quiz-tag" style="background: ${color}22; color: ${color}; font-size: 11px; padding: 3px 8px;">${tAtt}/${sQuizzes.length} done</span>
+            </div>
+            <div class="performance-card-stat"><span class="performance-card-label">Total Correct</span><span class="performance-card-value">${tCorr} / ${tQ}</span></div>
+            <div class="performance-card-stat"><span class="performance-card-label">Study Time</span><span class="performance-card-value">${formatTime(totalTime)}</span></div>
+            <div class="performance-progress-bar"><div class="performance-progress-fill" style="width: ${avg}%; background: ${color};"></div></div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
+              <span class="performance-card-label">Accuracy</span>
+              <span class="performance-score ${getScoreColorClass(avg)}" style="font-size: 20px;">${avg}%</span>
+            </div>
           </div>`;
         }).join('')}
       </div>

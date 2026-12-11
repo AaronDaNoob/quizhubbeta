@@ -8,10 +8,7 @@
     * { margin: 0; padding: 0; box-sizing: border-box; }
     
     body { 
-      font-family: 'Cambria Math', 'STIX Two Math', 'DejaVu Math TeX Gyre', 'Segoe UI Symbol', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      text-rendering: optimizeLegibility;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       transition: background-color 0.3s ease, color 0.3s ease;
       --accent: #008cff;
       --accent-dark: #006fd4;
@@ -922,6 +919,10 @@
       letter-spacing: 0.5px;
     }
     
+    .question-text, .option, .review-q-text, .review-option {
+      font-family: 'Segoe UI', 'Cambria Math', 'STIX Two Math', 'DejaVu Math TeX Gyre', 'Segoe UI Symbol', sans-serif;
+    }
+
     .question-text {
       font-size: 20px; /* base size, will grow on wider desktops */
       font-weight: 700;

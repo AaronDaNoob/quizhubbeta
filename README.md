@@ -10,6 +10,7 @@ Quiz Hub is a lightweight, responsive browser-based quiz platform for practice, 
 - Color-coded subject badges (including Cyan for CVTT and Green for ECA-2)
 - Quiz cards displaying category, year, unit, and question-count details
 - Recently added quizzes prioritized at the top of the available quizzes list
+- Real-time visitor tracking and active online user counter synced via Supabase (appending live visits to the baseline and instantly removing presence on tab close/unload)
 - Optional question randomization and option shuffling with accurate answer tracking preserved
 - Progress indicator, elapsed timer, and keyboard navigation (arrow keys and Enter)
 - Answer selection with immediate visual states and Reveal Answer control

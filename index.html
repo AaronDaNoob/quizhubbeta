@@ -1907,7 +1907,11 @@ function loadSavedTheme() {
   }
 }
 
-function getScoreColorClass(score) {
+function getScoreColor(score) {
+  if (score >= 75) return '#10b981';
+  if (score >= 50) return '#f59e0b';
+  return '#ef4444';
+}
   if (score === 100) return 'score-green';
   if (score >= 90) return 'score-green';
   if (score >= 75) return 'score-yellow';
@@ -10061,6 +10065,7 @@ function showPerformance() {
           });
           const avg = tAtt > 0 ? Math.round((tCorr / tQ) * 100) : 0;
           const color = getSubjectColor(subj);
+          const scoreColor = getScoreColor(avg);
           return `<div class="performance-card" style="border-left: 4px solid ${color};">
             <div class="performance-card-title">
               <span>${subj}</span>
@@ -10068,7 +10073,7 @@ function showPerformance() {
             </div>
             <div class="performance-card-stat"><span class="performance-card-label">Total Correct</span><span class="performance-card-value">${tCorr} / ${tQ}</span></div>
             <div class="performance-card-stat"><span class="performance-card-label">Study Time</span><span class="performance-card-value">${formatTime(totalTime)}</span></div>
-            <div class="performance-progress-bar"><div class="performance-progress-fill" style="width: ${avg}%; background: ${color};"></div></div>
+            <div class="performance-progress-bar"><div class="performance-progress-fill" style="width: ${avg}%; background: ${scoreColor};"></div></div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
               <span class="performance-card-label">Accuracy</span>
               <span class="performance-score ${getScoreColorClass(avg)}" style="font-size: 20px;">${avg}%</span>

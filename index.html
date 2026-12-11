@@ -130,28 +130,43 @@
     }
     
     .visit-counter {
-      font-size: 28px; /* increased size for better visibility */
+      font-size: 13px;
+      font-weight: 600;
       opacity: 1;
-      margin-left: 20px;
+      margin-left: 16px;
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 12px 22px; /* increased padding */
-      border-radius: 16px;
+      padding: 8px 16px;
+      border-radius: 20px;
       color: white;
-      line-height: 1;
+      line-height: 1.2;
+      letter-spacing: 0.5px;
     }
     .visit-counter svg {
-      width: 1em;
-      height: 1em;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .visit-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .visit-divider {
+      opacity: 0.5;
+    }
+    #onlineCounterText {
+      color: #34d399;
+      font-weight: 700;
     }
     
     body.light-mode .visit-counter {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.25);
     }
     
     body.dark-mode .visit-counter {
-      background: rgba(0,0,0,0.2);
+      background: rgba(0,0,0,0.3);
     }
     
     @media (max-width: 768px) {
@@ -188,18 +203,19 @@
         white-space: nowrap;
       }
       .visit-counter {
-        font-size: 14px !important;
-        padding: 6px 8px !important;
-        margin-left: 2px;
-        gap: 4px;
-        max-width: 120px;
+        font-size: 11px !important;
+        padding: 5px 10px !important;
+        margin-left: 4px;
+        gap: 5px;
+        max-width: none;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
       .visit-counter svg {
-        width: 24px;
-        height: 24px;
+        width: 14px;
+        height: 14px;
+      }
+      .visit-stats {
+        gap: 4px;
       }
       
       .theme-toggle-btn {
@@ -1607,8 +1623,11 @@
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
-        <span id="visitCounterText">VISITS 14.4K</span>
-        <span id="onlineCounterText" style="margin-left: 6px; opacity: 0.85;">ONLINE —</span>
+        <span class="visit-stats">
+          <span id="visitCounterText">VISITS 14.4K</span>
+          <span class="visit-divider">•</span>
+          <span id="onlineCounterText">ONLINE —</span>
+        </span>
       </span>
     </div>
     <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle dark/light mode">

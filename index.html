@@ -8660,6 +8660,12 @@ function formatTime(seconds) {
   return `${secs}s`;
 }
 
+function getScoreColor(score) {
+  if (score >= 75) return '#10b981';
+  if (score >= 50) return '#f59e0b';
+  return '#ef4444';
+}
+
 function updateTimer() {
   if (!quizStartTime) return;
   const elapsed = Math.floor((Date.now() - quizStartTime) / 1000);
@@ -10068,7 +10074,7 @@ function showPerformance() {
             </div>
             <div class="performance-card-stat"><span class="performance-card-label">Total Correct</span><span class="performance-card-value">${tCorr} / ${tQ}</span></div>
             <div class="performance-card-stat"><span class="performance-card-label">Study Time</span><span class="performance-card-value">${formatTime(totalTime)}</span></div>
-            <div class="performance-progress-bar"><div class="performance-progress-fill" style="width: ${avg}%; background: ${color};"></div></div>
+            <div class="performance-progress-bar"><div class="performance-progress-fill" style="width: ${avg}%; background: ${getScoreColor(avg)};"></div></div>
             <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 14px;">
               <span class="performance-card-label">Accuracy</span>
               <span class="performance-score ${getScoreColorClass(avg)}" style="font-size: 20px;">${avg}%</span>

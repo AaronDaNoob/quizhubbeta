@@ -9457,6 +9457,27 @@ async function initVisitorTracking() {
       // fallback
     }
   };
+  const leave = () => {
+    try {
+      const url = `${RETRO_SUPABASE_URL}/rest/v1/site_visits?visitor_id=eq.${visitorId}`;
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob([JSON.stringify({ last_seen: new Date(0).toISOString() })], { type: 'application/json' }));
+      } else {
+        fetch(url, { method: 'DELETE', headers, keepalive: true }).catch(() => {});
+      }
+    } catch (e) {}
+  };
+
+  window.addEventListener('beforeunload', leave);
+  window.addEventListener('pagehide', leave);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') {
+      leave();
+    } else if (document.visibilityState === 'visible') {
+      touch();
+    }
+  });
+
   touch();
   setInterval(touch, 7_500);
 }

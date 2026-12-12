@@ -1,33 +1,24 @@
 # Quiz Hub
 
-Quiz Hub is a fast, responsive quiz interface designed for focused practice and self-assessment. It is built with vanilla HTML, CSS, and JavaScript, making it easy to run, customize, and deploy without a framework or build system.
+Quiz Hub is a fast, responsive browser-based quiz platform built with vanilla HTML, CSS, and JavaScript. It runs entirely as a static site without any build pipeline, complex frameworks, or external package installation.
 
-## Highlights
+## Features
 
-- Clean responsive layout for desktop, tablet, and mobile screens
-- Light and dark themes with saved preferences
-- Collapsible sidebar with mobile swipe support
-- Academic-year, subject, and unit filtering
-- Single-select filters that keep the quiz list organized
-- Color-coded subject badges
-- Recently added quizzes shown first
-- Optional question randomization and answer-option shuffling
-- Shuffle-aware answer checking and review snapshots
-- Progress tracking and elapsed quiz timer
-- Keyboard navigation with arrow keys and Enter
-- Clear selected, correct, incorrect, and revealed-answer states
-- Completion summary with score, accuracy, and time taken
-- Performance dashboard with year-aware statistics
-- Accuracy progress bars and recently attempted subjects first
-- Review history stored locally in the browser
-- Live visitor and online-user indicators through Supabase
-- Presence cleanup when a tab is hidden or closed
-- Graceful fallback behavior when storage or network services are unavailable
-- Feedback and community link through Discord
+- **Responsive Design**: Optimized for desktop, tablet, and mobile with a collapsible sidebar and swipe-to-close gesture support.
+- **Dark & Light Themes**: Seamless theme switching with saved user preference.
+- **Advanced Filtering**: Filter quizzes by academic year (1st Year / 2nd Year), subject, and unit with single-selection convenience.
+- **Color-Coded Badges**: Distinct visual badges for every subject.
+- **Recent Quizzes Priority**: Newly added quizzes appear at the top of the list.
+- **Randomization Options**: Toggle question ordering and option shuffling while keeping answer tracking perfectly synchronized.
+- **Interactive Practice**: Elapsed quiz timers, progress indicators, keyboard navigation (Arrow keys and Enter), instant answer feedback, and Reveal Answer controls.
+- **Review Mode**: Complete review history capturing shuffled question and option snapshots so correct and selected answers remain accurate.
+- **Performance Dashboard**: Year-aware analytics, summary statistics banner, accuracy progress bars, and recent attempt sorting.
+- **Real-Time Visitor Analytics**: Live visitor tracking and active online user counters powered by Supabase, complete with instantaneous presence cleanup on tab close or navigation away.
+- **Static Hosting Ready**: Deploy instantly to Vercel, Netlify, GitHub Pages, or any static file server.
 
-## Getting started
+## Running Locally
 
-Run the project with any local static server. For example:
+Serve the repository with any local static web server:
 
 ```bash
 python -m http.server 8000
@@ -35,26 +26,14 @@ python -m http.server 8000
 
 Open [http://localhost:8000](http://localhost:8000) in your browser.
 
-## Deployment
-
-Quiz Hub can be deployed directly to any static hosting provider, including:
-
-- GitHub Pages
-- Vercel
-- Netlify
-- Cloudflare Pages
-- Any server capable of serving static files
-
-## Project structure
+## Project Structure
 
 ```text
-index.html        Application layout, styles, and interface logic
-cvtt.js           Quiz loader
-eca2.js           Quiz loader and structured data integration
-iks-unit3.js      Quiz loader
-README.md         Project documentation
+index.html              Main application, interface, and quiz logic
+cvtt.js                 Complex Variables and Transform Techniques quiz loader
+eca2.js                 Electric Circuit Analysis quiz loader
+ECA_MCQ_all_units.json  Structured question data for ECA-2
+iks-unit3.js            Indian Knowledge System Unit 3 data
+discord-logo.svg        Discord community icon asset
+README.md               Project documentation
 ```
-
-## Design goals
-
-Quiz Hub keeps the interface lightweight and practical: minimal setup, clear feedback, responsive controls, reliable attempt history, and a review experience that remains accurate even when options are shuffled.

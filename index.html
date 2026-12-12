@@ -1668,7 +1668,7 @@
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
         <span class="visit-stats">
-          <span id="visitCounterText">VISITS 14.4K</span>
+          <span id="visitCounterText">VISITS 14.5K</span>
           <span class="visit-divider">&bull;</span>
           <span id="onlineCounterText">ONLINE â€”</span>
         </span>
@@ -9501,7 +9501,7 @@ async function initVisitorTracking() {
         readCount(`&last_seen=gte.${encodeURIComponent(cutoff)}`, 'site_visits'),
       ]);
       if (total !== null && Number.isFinite(total)) {
-        const combinedVisits = 14400 + total;
+        const combinedVisits = 14500 + total;
         counterEl.textContent = `VISITS ${combinedVisits.toLocaleString()}`;
       }
       if (live !== null && Number.isFinite(live) && onlineEl) {

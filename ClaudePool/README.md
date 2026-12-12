@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🌊 ClaudePool
+# ClaudePool
 
 **A unified desktop workspace for managing multiple independently authenticated Claude browser sessions locally.**
 
@@ -21,13 +21,13 @@
 
 ---
 
-## 🎯 Hero Section
+## Hero Section
 
 **ClaudePool** is a secure, high-performance Windows Electron desktop application designed for power users and developers who juggle multiple Claude accounts. Instead of constantly switching between browser windows or managing complex API keys, ClaudePool discovers and connects to your signed-in Claude browser tabs via the Chrome DevTools Protocol (CDP), offering a centralized workspace complete with session isolation, conversation history, real-time quota metering, and custom tab routing.
 
 ---
 
-## 📸 Demo & Screenshot
+## Demo & Screenshot
 
 <div align="center">
 <picture>
@@ -40,33 +40,33 @@
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [✨ Features](#-features)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📊 Architecture Diagram](#-architecture-diagram)
-- [🚀 Getting Started](#-getting-started)
-- [📁 Project Structure](#-project-structure)
-- [⚙️ Configuration & Routing](#️-configuration--routing)
-- [🔒 Security Model](#-security-model)
-- [🗺️ Roadmap & Known Limitations](#️-roadmap--known-limitations)
-- [🤝 Contributing & License](#-contributing--license)
-
----
-
-## ✨ Features
-
-- **🔐 Multi-Account Session Isolation:** Spin up and manage multiple isolated Chrome browser profiles (`--user-data-dir`) on dedicated remote debugging ports (`9222–9230`) so accounts never cross over.
-- **⚡ CDP Bridge Integration:** Discovers open Claude tabs, connects securely over WebSockets, targets ProseMirror `contenteditable` inputs using CDP `Input.insertText`, and observes real assistant responses in real time.
-- **🖼️ Interactive Grid View:** Arrange, search, and monitor connected Claude tabs side-by-side in responsive 1, 2, or 3-column grids with instant chat routing and tab focusing.
-- **📊 Usage & Quota Metering:** Automatically scrapes remaining messages, limits, and cooldown details from connected Claude tabs.
-- **🎨 Custom Tab Naming & Colors:** Customize names and pick accent colors for every detected Claude tab and session, fully persisted across restarts.
-- **💾 Robust Storage & Validation:** Atomic JSON file persistence under `%APPDATA%\ClaudePool`, robust IPC payload validation, and corruption recovery.
-- **☕ Warm Claude UI:** A polished, distraction-free warm dark/light interface with Markdown rendering, code highlighting, command palette (`Ctrl + K`), archived conversations, and system tray integration.
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Architecture Diagram](#architecture-diagram)
+- [Getting Started](#getting-started)
+- [Project Structure](#project-structure)
+- [Configuration & Routing](#configuration--routing)
+- [Security Model](#security-model)
+- [Roadmap & Known Limitations](#roadmap--known-limitations)
+- [Contributing & License](#contributing--license)
 
 ---
 
-## 🛠️ Tech Stack
+## Features
+
+- **Multi-Account Session Isolation:** Spin up and manage multiple isolated Chrome browser profiles (`--user-data-dir`) on dedicated remote debugging ports (`9222–9230`) so accounts never cross over.
+- **CDP Bridge Integration:** Discovers open Claude tabs, connects securely over WebSockets, targets ProseMirror `contenteditable` inputs using CDP `Input.insertText`, and observes real assistant responses in real time.
+- **Interactive Grid View:** Arrange, search, and monitor connected Claude tabs side-by-side in responsive 1, 2, or 3-column grids with instant chat routing and tab focusing.
+- **Usage & Quota Metering:** Automatically scrapes remaining messages, limits, and cooldown details from connected Claude tabs.
+- **Custom Tab Naming & Colors:** Customize names and pick accent colors for every detected Claude tab and session, fully persisted across restarts.
+- **Robust Storage & Validation:** Atomic JSON file persistence under `%APPDATA%\ClaudePool`, robust IPC payload validation, and corruption recovery.
+- **Warm Claude UI:** A polished, distraction-free warm dark/light interface with Markdown rendering, code highlighting, command palette (`Ctrl + K`), archived conversations, and system tray integration.
+
+---
+
+## Tech Stack
 
 <p align="center">
   <img src="https://img.shields.io/badge/Electron-2B2E3A?style=for-the-badge&logo=electron&logoColor=9FEAF9" alt="Electron" />
@@ -79,7 +79,7 @@
 
 ---
 
-## 📊 Architecture Diagram
+## Architecture Diagram
 
 ```mermaid
 graph TD
@@ -101,7 +101,7 @@ graph TD
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -148,7 +148,7 @@ npm run dist
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 ClaudePool/
@@ -183,7 +183,7 @@ ClaudePool/
 
 ---
 
-## ⚙️ Configuration & Routing
+## Configuration & Routing
 
 ### Linking a Session
 1. Navigate to **Sessions**.
@@ -207,7 +207,7 @@ If Claude updates its DOM structure, you can supply custom overrides without reb
 
 ---
 
-## 🔒 Security Model
+## Security Model
 
 - **Context Isolation:** Enabled (`contextIsolation: true`).
 - **Node Integration:** Disabled (`nodeIntegration: false`).
@@ -218,14 +218,14 @@ If Claude updates its DOM structure, you can supply custom overrides without reb
 
 ---
 
-## 🗺️ Roadmap & Known Limitations
+## Roadmap & Known Limitations
 
 - **Target ID Mutability:** Chrome DevTools target IDs change when a tab is closed/reopened or Chrome restarts. Custom tab names stored by target ID can occasionally require re-linking if the underlying tab is destroyed.
 - **CDP Requirement:** Normal running browser tabs cannot be enumerated unless launched with `--remote-debugging-port`. The **Add Claude tab** feature automates this by launching dedicated profiles.
 
 ---
 
-## 🤝 Contributing & License
+## Contributing & License
 
 Contributions, bug reports, and feature requests are welcome! Please feel free to open an issue or submit a pull request.
 

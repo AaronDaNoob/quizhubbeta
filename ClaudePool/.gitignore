@@ -1,9 +1,0 @@
-node_modules/
-dist/
-dist-web/
-dist-electron/
-release/
-*.log
-.env
-.env.*
-!.env.example

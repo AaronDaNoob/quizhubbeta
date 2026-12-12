@@ -1,6 +1,6 @@
 <div align="center">
 
-  # 🚀 Quiz Hub
+  # Quiz Hub
   
   *A lightning-fast, zero-dependency browser-based quiz platform for focused academic revision and self-assessment.*
 
@@ -15,13 +15,13 @@
 
 ---
 
-## 🎯 About
+## About
 
 **Quiz Hub** is a streamlined, client-side web application designed to help students and learners practice and revise course material efficiently. Built entirely with vanilla HTML, CSS, and JavaScript, it requires zero build steps, bundlers, or package installations, ensuring it can be launched instantly anywhere.
 
 ---
 
-## 📸 Demo & Preview
+## Demo & Preview
 
 <div align="center">
   <picture>
@@ -34,20 +34,20 @@
 
 ---
 
-## 🗂️ Table of Contents
+## Table of Contents
 
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Getting Started](#-getting-started)
-- [Project Architecture](#-project-architecture)
-- [Data Flow & Mermaid Architecture](#-data-flow--mermaid-architecture)
-- [Roadmap & Known Limitations](#-roadmap--known-limitations)
-- [Contributing](#-contributing)
-- [License & Credits](#-license--credits)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Getting Started](#getting-started)
+- [Project Architecture](#project-architecture)
+- [Data Flow & Mermaid Architecture](#data-flow--mermaid-architecture)
+- [Roadmap & Known Limitations](#roadmap--known-limitations)
+- [Contributing](#contributing)
+- [License & Credits](#license--credits)
 
 ---
 
-## ✨ Features
+## Features
 
 - **Responsive Mobile Layout**: Optimized for all screen sizes featuring a collapsible sidebar and swipe-to-close touch gesture.
 - **Dynamic Theme Engine**: Light and dark mode support with instant persistence in local storage.
@@ -60,7 +60,7 @@
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 <div align="center">
 
@@ -75,7 +75,7 @@
 
 ---
 
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -99,7 +99,7 @@ You only need a modern web browser and Python (or any static web server of your 
 
 ---
 
-## 📂 Project Architecture
+## Project Architecture
 
 ```text
 quizhubbeta/
@@ -113,7 +113,7 @@ quizhubbeta/
 
 ---
 
-## 📊 Data Flow & Architecture
+## Data Flow & Architecture
 
 ```mermaid
 graph TD
@@ -135,7 +135,7 @@ graph TD
 
 ---
 
-## 🗺️ Roadmap & Limitations
+## Roadmap & Limitations
 
 - **Offline Support**: Planned ServiceWorker integration for complete offline practice.
 - **Cloud Progress Syncing**: Optional cloud account linking to synchronize performance history across devices.
@@ -143,7 +143,7 @@ graph TD
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 Contributions, bug reports, and feature suggestions are welcome! 
 
@@ -155,7 +155,7 @@ Contributions, bug reports, and feature suggestions are welcome!
 
 ---
 
-## 📄 License & Credits
+## License & Credits
 
 Distributed under the **MIT License**. See `LICENSE` for more information.
 

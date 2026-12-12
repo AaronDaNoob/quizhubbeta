@@ -1,0 +1,10 @@
+.idea/
+.vscode/
+*.swp
+*.swo
+Thumbs.db
+Desktop.ini
+node_modules/
+.env
+.env.local
+.vercel/

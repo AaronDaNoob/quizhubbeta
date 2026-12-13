@@ -1771,6 +1771,7 @@
   <script src="iks-unit3.js"></script>
   <script src="cvtt.js"></script>
   <script src="eca2.js"></script>
+  <script src="ss.js"></script>
   <script>
  let sidebarCollapsed = false; // track collapsed state (sidebar overlays content)
 
@@ -1920,7 +1921,8 @@ function getSubjectColor(subject) {
     'COI': '#FF8C00',               // Bright Orange
     'Kannada': '#FF69B4',             // Pink
     'CVTT': '#00BCD4',                 // Cyan
-    'ECA-2': '#2EAD62'                 // Green
+    'ECA-2': '#2EAD62',                // Green
+    'S&S': '#8A2BE2'                   // Purple / Blue-violet
   };
   return colors[subject] || '#999';
 }
@@ -9544,7 +9546,7 @@ function init() {
   allQuizzes = [...getChemistryQuizzes(), ...getUHVQuizzes(), ...getBiologyQuizzes(), ...getEMEQuizzes(), ...getMathQuizzes(), ...getKannadaQuizzes(), getKannadaQuiz2()];
   // include unit 2, unit 4 and unit 5 math quizzes as well
   allQuizzes = allQuizzes.concat(getMathUnit2()).concat(getMathUnit3()).concat(getMathUnit4()).concat(getMathUnit5());
-  allQuizzes = allQuizzes.concat(getESSQuizzes()).concat(getESSUnit2Quizzes()).concat(getESSUnit3Quizzes()).concat(getCVTTQuizzes());
+  allQuizzes = allQuizzes.concat(getESSQuizzes()).concat(getESSUnit2Quizzes()).concat(getESSUnit3Quizzes()).concat(getCVTTQuizzes()).concat(getSSQuizzes());
   applyAcademicYears();
   try {
     const el = document.getElementById('randomizeToggle');

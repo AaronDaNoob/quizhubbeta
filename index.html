@@ -8730,6 +8730,7 @@ function makeQuizInstance(baseQuiz) {
       }
       return {
         text: q.text,
+        image: q.image || null,
         options: options,
         correct: correct
       };
@@ -9784,6 +9785,7 @@ function renderQuestion() {
       <div class="question-header">
         <div class="question-number">Q${currentQuestion + 1} of ${currentQuiz.questions.length}</div>
         <div class="question-text">${q.text}</div>
+        ${q.image ? `<div class="question-image-container" style="margin-top: 14px; text-align: center;"><img src="${q.image}" alt="Question Figure" style="max-width: 100%; max-height: 280px; border-radius: 6px; border: 1px solid var(--border); object-fit: contain;" /></div>` : ''}
       </div>
       <div class="options-container">
         ${q.options.map((opt, i) => {
@@ -9859,6 +9861,7 @@ function saveQuizAttempt() {
     score: Math.round((correct / currentQuiz.questions.length) * 100), answers: answersArr,
     questions: currentQuiz.questions.map((question, index) => ({
       text: question.text,
+      image: question.image || null,
       options: question.options.slice(),
       correct: question.correct,
       correctOption: question.options[question.correct],
@@ -9968,6 +9971,7 @@ function showReview(quizId, attemptIndex) {
           ua = selectedIndex;
           return `<div class="review-item ${!isAnswered ? 'unanswered' : (isIncorrect ? 'incorrect' : 'correct')}">
             <div class="review-q-text">Q${i+1}: ${storedQuestion?.text || q.text}</div>
+            ${(storedQuestion?.image || q.image) ? `<div style="margin: 8px 0 12px 0;"><img src="${storedQuestion?.image || q.image}" alt="Question Figure" style="max-width: 100%; max-height: 200px; border-radius: 4px; border: 1px solid var(--border); object-fit: contain;" /></div>` : ''}
             <div class="review-options">
               ${optionsList.map((opt, j) => {
                 let cls = '';

@@ -8605,7 +8605,7 @@ let currentTab = 'quiz';
 let activeFilters = { subjects: new Set(), units: new Set(), years: new Set() };
 
 function getAcademicYear(quiz) {
-  return ['IKS', 'CVTT', 'ECA-2', 'Kannada'].includes(quiz.subject) ? 2 : 1;
+  return ['IKS', 'CVTT', 'ECA-2', 'Kannada', 'S&S'].includes(quiz.subject) ? 2 : 1;
 }
 
 function applyAcademicYears() {

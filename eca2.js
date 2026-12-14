@@ -2,7 +2,25 @@ async function loadECAQuizzes() {
   const response = await fetch('ECA_MCQ_all_units.json', { cache: 'no-store' });
   if (!response.ok) throw new Error('Unable to load ECA question bank');
   const source = await response.json();
-  const quizzes = source.units.map((unit) => ({
+  
+  // Mapping requested by user:
+  // original 1 -> 2
+  // original 2 -> 3
+  // original 3 -> 1
+  // original 4 -> 5
+  // original 5 -> 4
+  const unitMapping = { 1: 2, 2: 3, 3: 1, 4: 5, 5: 4 };
+
+  const mappedUnits = source.units.map((unit) => {
+    const newUnitNum = unitMapping[unit.unit] || unit.unit;
+    return {
+      ...unit,
+      originalUnit: unit.unit,
+      unit: newUnitNum
+    };
+  }).sort((a, b) => a.unit - b.unit);
+
+  const quizzes = mappedUnits.map((unit) => ({
     id: `eca2-u${unit.unit}`,
     subject: 'ECA-2',
     unit: unit.unit,
@@ -14,7 +32,7 @@ async function loadECAQuizzes() {
     note: 'The answers have not been crosschecked/verified!',
     tags: ['eca-2', 'electric-circuit-analysis', `unit-${unit.unit}`],
     questions: unit.questions.map((question) => ({
-      id: `eca2-${question.id}`,
+      id: `eca2-${unit.originalUnit}-${question.id}`,
       text: question.question,
       options: Object.values(question.options),
       correct: question.answer.charCodeAt(0) - 65,
@@ -22,10 +40,11 @@ async function loadECAQuizzes() {
       tags: ['eca-2', 'electric-circuit-analysis', `unit-${unit.unit}`]
     }))
   }));
+
   quizzes.push({
     id: 'eca2-combined',
     subject: 'ECA-2',
-    unit: source.units.map((unit) => unit.unit),
+    unit: quizzes.map((q) => q.unit).sort((a, b) => a - b),
     name: 'ECA-2 - All Units Combined',
     title: 'Electric Circuit Analysis - All Units',
     category: 'Electric Circuit Analysis',
@@ -35,6 +54,7 @@ async function loadECAQuizzes() {
     tags: ['eca-2', 'electric-circuit-analysis', 'combined'],
     questions: quizzes.flatMap((quiz) => quiz.questions)
   });
+
   return quizzes;
 }
 

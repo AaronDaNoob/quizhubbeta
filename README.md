@@ -21,19 +21,6 @@
 
 ---
 
-## Demo & Preview
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./docs/screenshot-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="./docs/screenshot-light.png">
-    <img src="./docs/screenshot.png" alt="Quiz Hub Interface Preview" width="100%">
-  </picture>
-  <p><em>TODO: Add screenshot or GIF to <code>./docs/screenshot.png</code></em></p>
-</div>
-
----
-
 ## Table of Contents
 
 - [Features](#features)

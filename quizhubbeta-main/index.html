@@ -1607,8 +1607,11 @@
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
-        <span id="visitCounterText" style="visibility:hidden">Visits: —</span>
-        <span id="onlineCounterText" aria-live="polite" style="visibility:hidden">Online: —</span>
+        <span class="visit-stats">
+          <span id="visitCounterText" style="visibility:hidden">VISITS —</span>
+          <span class="visit-divider">&bull;</span>
+          <span id="onlineCounterText" aria-live="polite" style="visibility:hidden">ONLINE —</span>
+        </span>
       </span>
     </div>
     <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle dark/light mode">
@@ -1752,16 +1755,16 @@
           readCount(`&last_seen=gte.${encodeURIComponent(cutoff)}`, QUIZHUB_VISITS_TABLE)
         ]);
         if (Number.isFinite(total)) {
-          counterEl.textContent = `Visits: ${total.toLocaleString()}`;
+          counterEl.textContent = `VISITS ${total.toLocaleString()}`;
           counterEl.style.visibility = 'visible';
         }
         if (Number.isFinite(online) && onlineEl) {
-          onlineEl.textContent = `Online: ${online.toLocaleString()}`;
+          onlineEl.textContent = `ONLINE ${online.toLocaleString()}`;
           onlineEl.style.visibility = 'visible';
         }
       } catch {
-        counterEl.textContent = 'Visits: —';
-        if (onlineEl) onlineEl.textContent = 'Online: —';
+        counterEl.textContent = 'VISITS —';
+        if (onlineEl) onlineEl.textContent = 'ONLINE —';
       }
       const leave = () => {
         const url = `${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_VISITS_TABLE}?visitor_id=eq.${encodeURIComponent(visitorId)}`;

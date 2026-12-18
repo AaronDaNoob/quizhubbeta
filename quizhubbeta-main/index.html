@@ -1736,8 +1736,9 @@
           return null;
         }
       };
-      try {
-        const now = new Date().toISOString();
+      const touch = async () => {
+        try {
+          const now = new Date().toISOString();
         await fetch(`${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_VISITS_TABLE}?on_conflict=visitor_id`, {
           method: 'POST', headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=minimal' },
           body: JSON.stringify({ visitor_id: visitorId, last_seen: now })
@@ -1762,10 +1763,11 @@
           onlineEl.textContent = `ONLINE ${online.toLocaleString()}`;
           onlineEl.style.visibility = 'visible';
         }
-      } catch {
-        counterEl.textContent = 'VISITS —';
-        if (onlineEl) onlineEl.textContent = 'ONLINE —';
-      }
+        } catch {
+          counterEl.textContent = 'VISITS —';
+          if (onlineEl) onlineEl.textContent = 'ONLINE —';
+        }
+      };
       const leave = () => {
         const url = `${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_VISITS_TABLE}?visitor_id=eq.${encodeURIComponent(visitorId)}`;
         fetch(url, {

@@ -225,6 +225,10 @@ If Claude updates its DOM structure, you can supply custom overrides without reb
 
 ---
 
+## Current Project Focus
+
+ClaudePool is focused on dependable local session orchestration, clear account isolation, and a responsive desktop workflow for managing multiple Claude browser contexts.
+
 ## Contributing & License
 
 Contributions, bug reports, and feature requests are welcome! Please feel free to open an issue or submit a pull request.

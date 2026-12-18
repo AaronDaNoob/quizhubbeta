@@ -203,6 +203,10 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 QuizHub Beta combines a lightweight browser quiz runner with maintainable question-bank tooling, making it practical for fast study sessions and rapid academic content updates.
 
+## Quick Start Challenge
+
+Pick a subject, launch a timed quiz, then use review mode to turn every missed answer into a focused study target. QuizHub is designed for short repeat sessions rather than one-off tests.
+
 ## Contact & Credits
 
 - **Repository**: [https://github.com/AaronDaNoob/quizhubbeta](https://github.com/AaronDaNoob/quizhubbeta)

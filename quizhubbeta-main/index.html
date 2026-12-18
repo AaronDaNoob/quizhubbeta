@@ -9458,8 +9458,11 @@ function getIKSQuiz() {
   };
 }
 
-const RETRO_SUPABASE_URL = 'https://bhjmpdzuhlzacrnebbwr.supabase.co';
-const RETRO_SUPABASE_KEY = 'sb_publishable_YP6a0URy0mEM5Mo9GPEC8g_D0lA3LF-';
+const QUIZHUB_SUPABASE_URL = 'https://bhjmpdzuhlzacrnebbwr.supabase.co';
+const QUIZHUB_SUPABASE_KEY = 'sb_publishable_YP6a0URy0mEM5Mo9GPEC8g_D0lA3LF-';
+const QUIZHUB_VISITS_TABLE = 'quizhub_site_visits';
+const QUIZHUB_EVENTS_TABLE = 'quizhub_visit_events';
+const QUIZHUB_VISITS_BASELINE = 14609;
 
 async function initVisitorTracking() {
   const counterEl = document.getElementById('visitCounterText');
@@ -9474,14 +9477,15 @@ async function initVisitorTracking() {
     });
     localStorage.setItem(storageKey, visitorId);
   }
-  const headers = { apikey: RETRO_SUPABASE_KEY, Authorization: `Bearer ${RETRO_SUPABASE_KEY}`, 'Content-Type': 'application/json' };
-  const readCount = async (query = '', table = 'site_visits') => {
+  const headers = { apikey: QUIZHUB_SUPABASE_KEY, Authorization: `Bearer ${QUIZHUB_SUPABASE_KEY}`, 'Content-Type': 'application/json' };
+  const readCount = async (query = '', table = QUIZHUB_EVENTS_TABLE) => {
     try {
-      const response = await fetch(`${RETRO_SUPABASE_URL}/rest/v1/${table}?select=id${query}`, { headers: { ...headers, Prefer: 'count=exact' } });
+      const response = await fetch(`${QUIZHUB_SUPABASE_URL}/rest/v1/${table}?select=id${query}`, { headers: { ...headers, Prefer: 'count=exact' } });
       if (!response.ok) return null;
       const range = response.headers.get('content-range') ?? '';
       const match = range.match(/\/(\d+)$/);
-      return match ? Number(match[1]) : (await response.json()).length;
+      const storedCount = match ? Number(match[1]) : (await response.json()).length;
+      return table === QUIZHUB_EVENTS_TABLE ? QUIZHUB_VISITS_BASELINE + storedCount : storedCount;
     } catch {
       return null;
     }
@@ -9489,13 +9493,13 @@ async function initVisitorTracking() {
   const touch = async () => {
     try {
       const now = new Date().toISOString();
-      await fetch(`${RETRO_SUPABASE_URL}/rest/v1/site_visits?on_conflict=visitor_id`, {
+      await fetch(`${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_VISITS_TABLE}?on_conflict=visitor_id`, {
         method: 'POST',
         headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=minimal' },
         body: JSON.stringify({ visitor_id: visitorId, last_seen: now })
       });
       if (!localStorage.getItem('quizhub-visit-recorded')) {
-        const event = await fetch(`${RETRO_SUPABASE_URL}/rest/v1/visit_events`, {
+        const event = await fetch(`${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_EVENTS_TABLE}`, {
           method: 'POST',
           headers: { ...headers, Prefer: 'return=minimal' },
           body: JSON.stringify({ visitor_id: visitorId, visited_at: now })
@@ -9504,12 +9508,11 @@ async function initVisitorTracking() {
       }
       const cutoff = new Date(Date.now() - 5 * 60_000).toISOString();
       const [total, live] = await Promise.all([
-        readCount('', 'visit_events'),
-        readCount(`&last_seen=gte.${encodeURIComponent(cutoff)}`, 'site_visits'),
+        readCount('', QUIZHUB_EVENTS_TABLE),
+        readCount(`&last_seen=gte.${encodeURIComponent(cutoff)}`, QUIZHUB_VISITS_TABLE),
       ]);
       if (total !== null && Number.isFinite(total)) {
-        const combinedVisits = 14350 + total;
-        counterEl.textContent = `VISITS ${combinedVisits.toLocaleString()}`;
+        counterEl.textContent = `VISITS ${total.toLocaleString()}`;
       }
       if (live !== null && Number.isFinite(live) && onlineEl) {
         onlineEl.textContent = `ONLINE ${live.toLocaleString()}`;
@@ -9519,7 +9522,7 @@ async function initVisitorTracking() {
     }
   };
   const leave = () => {
-    const url = `${RETRO_SUPABASE_URL}/rest/v1/site_visits?visitor_id=eq.${encodeURIComponent(visitorId)}`;
+    const url = `${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_VISITS_TABLE}?visitor_id=eq.${encodeURIComponent(visitorId)}`;
     fetch(url, {
       method: 'PATCH',
       headers: { ...headers, Prefer: 'return=minimal' },

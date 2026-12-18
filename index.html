@@ -1651,7 +1651,7 @@
     }
   </style>
 </head>
-<body class="light-mode">
+<body class="dark-mode">
   <div class="navbar">
     <div class="navbar-left">
       <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
@@ -1888,7 +1888,7 @@ function toggleTheme() {
 }
 
 function loadSavedTheme() {
-  const savedTheme = localStorage.getItem('theme') || 'light';
+  const savedTheme = localStorage.getItem('theme') || 'dark';
   const body = document.body;
   const sunIcon = document.querySelector('.sun-icon');
   const moonIcon = document.querySelector('.moon-icon');

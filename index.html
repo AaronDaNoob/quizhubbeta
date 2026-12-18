@@ -1725,7 +1725,7 @@
           </label>
         </div>
 
-        <button class="clear-filters-btn" onclick="clearFilters()" id="clearBtn" style="display: none; margin-top:20px;">âœ• Clear Filters</button>
+        <button class="clear-filters-btn" onclick="clearFilters()" id="clearBtn" style="display: none; margin-top:20px;">Clear Filters</button>
       </div>
 
       <div class="sidebar-title">Available Quizzes</div>
@@ -9751,7 +9751,7 @@ function updateHeader() {
   document.getElementById('progressText').textContent = `${currentQuestion + 1}/${currentQuiz.questions.length}`;
   const tipEl = document.getElementById('shortcutTip');
   if (tipEl) {
-    tipEl.textContent = "Tip: Use â†/â†’ to move between questions and â†‘/â†“ to change options. Press Enter to confirm/advance.";
+    tipEl.textContent = "Tip: Use \u2190/\u2192 to move between questions and \u2191/\u2193 to change options. Press Enter to confirm/advance.";
   }
   try { const db = document.getElementById('discordBubble'); if (db) db.style.display = 'flex'; } catch(e) {}
 }

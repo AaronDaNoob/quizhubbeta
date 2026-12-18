@@ -192,6 +192,10 @@ retrovfx/
 
 ---
 
+## Current Project Focus
+
+RetroVFX keeps creative processing local and immediate, combining GPU shader experimentation with practical controls for previewing and exporting distinctive analog-inspired video looks.
+
 ## Contributing
 
 Contributions are welcome! Feel free to open an issue or submit a pull request if you want to add new shader effects, improve performance, or refine UI components.

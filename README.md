@@ -199,6 +199,10 @@ Distributed under the MIT License. See `LICENSE` for more information.
 
 ---
 
+## Current Project Focus
+
+QuizHub Beta combines a lightweight browser quiz runner with maintainable question-bank tooling, making it practical for fast study sessions and rapid academic content updates.
+
 ## Contact & Credits
 
 - **Repository**: [https://github.com/AaronDaNoob/quizhubbeta](https://github.com/AaronDaNoob/quizhubbeta)

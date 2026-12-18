@@ -1591,7 +1591,7 @@
     }
   </style>
 </head>
-<body class="dark-mode">
+<body class="light-mode">
   <div class="navbar">
     <div class="navbar-left">
       <button class="sidebar-toggle-btn" onclick="toggleSidebar()" title="Toggle Sidebar">
@@ -1607,11 +1607,7 @@
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
-        <span class="visit-stats">
-          <span id="visitCounterText" style="visibility:hidden">VISITS —</span>
-          <span class="visit-divider">&bull;</span>
-          <span id="onlineCounterText" aria-live="polite" style="visibility:hidden">ONLINE —</span>
-        </span>
+        Visits: 13.9k
       </span>
     </div>
     <button class="theme-toggle-btn" onclick="toggleTheme()" title="Toggle dark/light mode">
@@ -1698,95 +1694,13 @@
     </div>
   </div>
 
+  <!-- Discord invite bubble with close button -->
   <!-- Discord invite bubble -->
   <a id="discordBubble" class="discord-bubble" href="https://discord.gg/YVVjgeMcXT" target="_blank" rel="noopener noreferrer" aria-label="Join our Discord!" style="position:fixed;bottom:22px;right:22px;z-index:9999;">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path fill="currentColor" d="M20.317 4.369A19.791 19.791 0 0016.27 3c-.262.448-.556 1.03-.762 1.492-2.28-.34-4.555-.34-6.813 0-.206-.462-.5-1.044-.763-1.492A19.736 19.736 0 003.683 4.37C.903 9.07.266 13.57.81 18.002a20.59 20.59 0 006.089 3.09c.475-.65.9-1.338 1.27-2.055-1.898-.574-3.686-1.444-5.22-2.56 0 0 .438-.26 1.262-.722 2.294 1.34 4.68 2.19 7.111 2.49 2.423-.31 4.8-1.14 7.096-2.48.824.462 1.26.722 1.26.722-1.536 1.116-3.324 1.986-5.22 2.56.37.717.796 1.405 1.27 2.055a20.59 20.59 0 006.09-3.09c.548-4.436-.553-8.946-3.334-13.633zM9.545 15.568c-1.184 0-2.15-1.085-2.15-2.42 0-1.335.955-2.42 2.15-2.42 1.206 0 2.173 1.095 2.15 2.42 0 1.335-.944 2.42-2.15 2.42zm5.91 0c-1.184 0-2.15-1.085-2.15-2.42 0-1.335.955-2.42 2.15-2.42 1.206 0 2.173 1.095 2.15 2.42 0 1.335-.944 2.42-2.15 2.42z"/>
-    </svg>
+    <img id="discordLogoImg" src="discord-logo.svg" alt="Discord" style="width:20px;height:20px;border-radius:6px;" onerror="discordLogoFallback()" />
     <span>Join our Discord!</span>
   </a>
 
-  <script>
-    const QUIZHUB_SUPABASE_URL = 'https://bhjmpdzuhlzacrnebbwr.supabase.co';
-    const QUIZHUB_SUPABASE_KEY = 'sb_publishable_YP6a0URy0mEM5Mo9GPEC8g_D0lA3LF-';
-    const QUIZHUB_VISITS_TABLE = 'quizhub_site_visits';
-    const QUIZHUB_EVENTS_TABLE = 'quizhub_visit_events';
-    const QUIZHUB_VISITS_BASELINE = 14609;
-
-    async function initVisitorTracking() {
-      const counterEl = document.getElementById('visitCounterText');
-      const onlineEl = document.getElementById('onlineCounterText');
-      if (!counterEl) return;
-      const storageKey = 'quizhub-visitor-id';
-      let visitorId = localStorage.getItem(storageKey);
-      if (!visitorId) {
-        visitorId = crypto.randomUUID();
-        localStorage.setItem(storageKey, visitorId);
-      }
-      const headers = { apikey: QUIZHUB_SUPABASE_KEY, Authorization: `Bearer ${QUIZHUB_SUPABASE_KEY}`, 'Content-Type': 'application/json' };
-      const readCount = async (query = '', table = QUIZHUB_EVENTS_TABLE) => {
-        try {
-          const response = await fetch(`${QUIZHUB_SUPABASE_URL}/rest/v1/${table}?select=id${query}`, { headers: { ...headers, Prefer: 'count=exact' } });
-          if (!response.ok) return null;
-          const range = response.headers.get('content-range') || '';
-          const match = range.match(/\/(\d+)$/);
-          const storedCount = match ? Number(match[1]) : (await response.json()).length;
-          return table === QUIZHUB_EVENTS_TABLE ? QUIZHUB_VISITS_BASELINE + storedCount : storedCount;
-        } catch {
-          return null;
-        }
-      };
-      const touch = async () => {
-        try {
-          const now = new Date().toISOString();
-        await fetch(`${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_VISITS_TABLE}?on_conflict=visitor_id`, {
-          method: 'POST', headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=minimal' },
-          body: JSON.stringify({ visitor_id: visitorId, last_seen: now })
-        });
-        if (!localStorage.getItem('quizhub-visit-recorded')) {
-          const event = await fetch(`${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_EVENTS_TABLE}`, {
-            method: 'POST', headers: { ...headers, Prefer: 'return=minimal' },
-            body: JSON.stringify({ visitor_id: visitorId, visited_at: now })
-          });
-          if (event.ok) localStorage.setItem('quizhub-visit-recorded', '1');
-        }
-        const cutoff = new Date(Date.now() - 5 * 60_000).toISOString();
-        const [total, online] = await Promise.all([
-          readCount(),
-          readCount(`&last_seen=gte.${encodeURIComponent(cutoff)}`, QUIZHUB_VISITS_TABLE)
-        ]);
-        if (Number.isFinite(total)) {
-          counterEl.textContent = `VISITS ${total.toLocaleString()}`;
-          counterEl.style.visibility = 'visible';
-        }
-        if (Number.isFinite(online) && onlineEl) {
-          onlineEl.textContent = `ONLINE ${online.toLocaleString()}`;
-          onlineEl.style.visibility = 'visible';
-        }
-        } catch {
-          counterEl.textContent = 'VISITS —';
-          if (onlineEl) onlineEl.textContent = 'ONLINE —';
-        }
-      };
-      const leave = () => {
-        const url = `${QUIZHUB_SUPABASE_URL}/rest/v1/${QUIZHUB_VISITS_TABLE}?visitor_id=eq.${encodeURIComponent(visitorId)}`;
-        fetch(url, {
-          method: 'PATCH',
-          headers: { ...headers, Prefer: 'return=minimal' },
-          body: JSON.stringify({ last_seen: new Date(0).toISOString() }),
-          keepalive: true
-        }).catch(() => {});
-      };
-      window.addEventListener('beforeunload', leave);
-      window.addEventListener('pagehide', leave);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') leave();
-        else touch();
-      });
-      touch();
-      setInterval(touch, 7500);
-    }
-  </script>
   <script src="iks-unit3.js"></script>
   <script>
  let sidebarCollapsed = false; // track collapsed state (sidebar overlays content)
@@ -1902,7 +1816,7 @@ function toggleTheme() {
 }
 
 function loadSavedTheme() {
-  const savedTheme = localStorage.getItem('theme') || 'dark';
+  const savedTheme = localStorage.getItem('theme') || 'light';
   const body = document.body;
   const sunIcon = document.querySelector('.sun-icon');
   const moonIcon = document.querySelector('.moon-icon');
@@ -9437,7 +9351,6 @@ function getIKSQuiz() {
 function init() {
   loadSavedTheme();
   loadSidebarState();
-  initVisitorTracking();
   allQuizzes = [...getChemistryQuizzes(), ...getUHVQuizzes(), ...getBiologyQuizzes(), ...getEMEQuizzes(), ...getMathQuizzes(), ...getKannadaQuizzes(), getKannadaQuiz2()];
   // include unit 2, unit 4 and unit 5 math quizzes as well
   allQuizzes = allQuizzes.concat(getMathUnit2()).concat(getMathUnit3()).concat(getMathUnit4()).concat(getMathUnit5());
@@ -9621,6 +9534,24 @@ function updateHeader() {
   try { const db = document.getElementById('discordBubble'); if (db) db.style.display = 'flex'; } catch(e) {}
 }
 
+function discordLogoFallback() {
+  try {
+    const img = document.getElementById('discordLogoImg');
+    if (img) img.style.display = 'none';
+    const bubble = document.getElementById('discordBubble');
+    if (!bubble) return;
+    // if SVG not already present, insert it
+    if (!bubble.querySelector('svg')) {
+      bubble.insertAdjacentHTML('afterbegin', `
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path fill="#FFFFFF" d="M20.317 4.369A19.791 19.791 0 0016.27 3c-.262.448-.556 1.03-.762 1.492-2.28-.34-4.555-.34-6.813 0-.206-.462-.5-1.044-.763-1.492A19.736 19.736 0 003.683 4.37C.903 9.07.266 13.57.81 18.002a20.59 20.59 0 006.089 3.09c.475-.65.9-1.338 1.27-2.055-1.898-.574-3.686-1.444-5.22-2.56 0 0 .438-.26 1.262-.722 2.294 1.34 4.68 2.19 7.111 2.49 2.423-.31 4.8-1.14 7.096-2.48.824.462 1.26.722 1.26.722-1.536 1.116-3.324 1.986-5.22 2.56.37.717.796 1.405 1.27 2.055a20.59 20.59 0 006.09-3.09c.548-4.436-.553-8.946-3.334-13.633zM9.545 15.568c-1.184 0-2.15-1.085-2.15-2.42 0-1.335.955-2.42 2.15-2.42 1.206 0 2.173 1.095 2.15 2.42 0 1.335-.944 2.42-2.15 2.42zm5.91 0c-1.184 0-2.15-1.085-2.15-2.42 0-1.335.955-2.42 2.15-2.42 1.206 0 2.173 1.095 2.15 2.42 0 1.335-.944 2.42-2.15 2.42z"/>
+        </svg>
+      `);
+    }
+  } catch (e) {
+    console.warn('discordLogoFallback error', e);
+  }
+}
 
 function renderQuestion() {
   if (!currentQuiz) { showWelcome(); return; }
@@ -9638,7 +9569,6 @@ function renderQuestion() {
       <div class="question-header">
         <div class="question-number">Q${currentQuestion + 1} of ${currentQuiz.questions.length}</div>
         <div class="question-text">${q.text}</div>
-        ${q.image ? `<div class="question-image"><img src="${q.image}" alt="Question figure" loading="lazy"></div>` : ''}
       </div>
       <div class="options-container">
         ${q.options.map((opt, i) => {
@@ -9712,13 +9642,6 @@ function saveQuizAttempt() {
   quizAttempts[currentQuiz.id].push({
     timestamp: new Date(), correct, total: currentQuiz.questions.length,
     score: Math.round((correct / currentQuiz.questions.length) * 100), answers: answersArr,
-    questions: currentQuiz.questions.map((question, index) => ({
-      text: question.text,
-      image: question.image || null,
-      options: question.options.slice(),
-      correct: question.correct,
-      selectedOption: answersArr[index] >= 0 ? question.options[answersArr[index]] : null
-    })),
     timeTaken
   });
   currentQuizCompleted = true;

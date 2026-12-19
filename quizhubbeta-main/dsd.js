@@ -432,7 +432,7 @@ window.DSD_SOURCE = {
     },
     {
       "id": "dsd-verilog-q24",
-      "text": "24. In the given always @(posedge clk) block, what will Q be when a rising clock edge occurs and D is 1?",
+      "text": "24. In the following Verilog code, what will the output Q be when clk is high and D is 1?\\nalways@(posedge clk) begin\\nQ <= D;\\nend",
       "options": [
         "0",
         "1",

@@ -1580,7 +1580,7 @@ window.AEC_SOURCE = {
             "Sum of the input voltages",
             "None of the mentioned"
           ],
-          "correct": 3,
+          "correct": 2,
           "explanation": "Correct option follows the bold-marked answer in the supplied AEC-1 MCQ PDF. For diagram- and calculation-based questions, the source-marked answer is retained.",
           "difficulty": "medium",
           "category": "Analog Electronic Circuits - Unit 3",
@@ -1848,7 +1848,7 @@ window.AEC_SOURCE = {
             "Sum of the input voltages",
             "None of the mentioned"
           ],
-          "correct": 3,
+          "correct": 2,
           "explanation": "Correct option follows the bold-marked answer in the supplied AEC-1 MCQ PDF. For diagram- and calculation-based questions, the source-marked answer is retained.",
           "difficulty": "medium",
           "category": "Analog Electronic Circuits - Unit 3",

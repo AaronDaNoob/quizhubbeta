@@ -1577,7 +1577,7 @@ window.AEC_SOURCE = {
           "options": [
             "Input signal with higher voltage",
             "Input voltage with smaller voltage",
-            "Sum of the input voltages",
+            "Difference of the input voltages",
             "None of the mentioned"
           ],
           "correct": 2,
@@ -1845,7 +1845,7 @@ window.AEC_SOURCE = {
           "options": [
             "Input signal with higher voltage",
             "Input voltage with smaller voltage",
-            "Sum of the input voltages",
+            "Difference of the input voltages",
             "None of the mentioned"
           ],
           "correct": 2,
